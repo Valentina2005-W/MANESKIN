@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia de Måneskin: La Revolución del Rock Italiano</title>
+	<link href="img/fabicon manesquin.png" rel="icon" type="image/svg+xml">
+    <!-- Bootstrap 4.1 CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #000000;
+            --secondary: #ff0000;
+            --accent: #ffd700;
+            --dark: #1a1a1a;
+            --light: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Raleway', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        .navbar {
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            border-bottom: 1px solid var(--accent);
+        }
+        
+        .navbar-brand {
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent) !important;
+        }
+        
+        .hero-section {
+            height: 80vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            background: linear-gradient(to right, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+        
+        .timeline-container {
+            position: relative;
+            padding: 60px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--secondary), var(--accent));
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            margin-bottom: 80px;
+            position: relative;
+            width: 100%;
+        }
+        
+        .timeline-content {
+            background: rgba(0, 0, 0, 0.8);
+            border-left: 4px solid var(--secondary);
+            border-radius: 0 10px 10px 0;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 0, 0, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+        
+        .timeline-content:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(255, 0, 0, 0.2);
+        }
+        
+        .timeline-date {
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .timeline-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+            border: 4px solid var(--secondary);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+            background: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--accent);
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            border-radius: 2px;
+        }
+        
+        .btn-maneskin {
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            color: var(--dark);
+            border: none;
+            border-radius: 30px;
+            padding: 12px 30px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-maneskin:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 0, 0, 0.6);
+            color: var(--dark);
+        }
+        
+        .band-image {
+            width: 100%;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+        
+        .band-image:hover {
+            transform: scale(1.03);
+        }
+        
+        .image-caption {
+            font-style: italic;
+            text-align: center;
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        
+        /* Footer detallado */
+        footer {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 60px 0 20px;
+            border-top: 1px solid var(--accent);
+        }
+        
+        .footer-title {
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+        }
+        
+        .footer-links a {
+            color: var(--light);
+            display: block;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            text-decoration: none;
+            transform: translateX(5px);
+        }
+        
+        .footer-newsletter {
+            background: rgba(255, 215, 0, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            color: var(--light);
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: var(--secondary);
+            color: var(--dark);
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+        }
+        
+        .footer-badge {
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            color: var(--dark);
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+        
+        /* Efectos visuales */
+        .glitch-effect {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .glitch-effect::before,
+        .glitch-effect::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.8;
+        }
+        
+        .glitch-effect::before {
+            color: var(--secondary);
+            z-index: -1;
+            transform: translateX(-2px);
+        }
+        
+        .glitch-effect::after {
+            color: var(--accent);
+            z-index: -2;
+            transform: translateX(2px);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-img {
+                left: 30px;
+            }
+            
+            .timeline-content {
+                margin-left: 80px;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+        }
+    </style>
+    <link href="css/misestilos.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-bolt"></i> MÅNESKIN
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="integrantes.html">Integrantes<br>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="discografia.html">Álbum<br>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section bg-fotofondo"> </section>
+
+    <!-- Historia Section -->
+<section id="historia" class="py-5">
+  <div class="container">
+    <h2 class="section-title display-4 text-white">Historia de Måneskin</h2>
+  </div>
+        <div class="container timeline-container">
+<div class="timeline">
+        <!-- Item 1 -->
+        <div class="timeline-item">
+                    <div class="timeline-img">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6"></div>
+                        <div class="col-md-6">
+                            <div class="timeline-content">
+                                <h3 class="timeline-date">2016</h3>
+                                <h4>Formación en Roma</h4>
+                                <p>Måneskin se formó en 2016 cuando sus miembros aún asistían al liceo. El nombre "Måneskin" significa "luz de luna" en danés, elegido por el bajista Victoria De Angelis que tiene ascendencia danesa. Comenzaron tocando en las calles de Roma y luego en locales pequeños.</p>
+                                <p>La banda estaba formada por Damiano David (vocalista), Victoria De Angelis (bajista), Thomas Raggi (guitarrista) and Ethan Torchio (baterista), quienes se conocieron en la escuela secundaria.</p>
+                                <img src="img/imglineadeltiempo1.png" alt="Måneskin en sus inicios" class="band-image">
+                                <p class="image-caption">Måneskin en sus primeros años, actuando en las calles de Roma</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-img">
+                        <i class="fas fa-tv"></i>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="timeline-content">
+                                <h3 class="timeline-date">2017</h3>
+                                <h4>X Factor Italia</h4>
+                                <p>La banda participó en la undécima temporada de X Factor Italia, terminando en segundo lugar. A pesar de no ganar, su interpretación de "Beggin'" se volvió viral y les dio reconocimiento nacional. Poco después, lanzaron su primer EP, "Chosen".</p>
+                                <p>Su participación en el programa les permitió llegar a una audiencia masiva y demostrar su talento en vivo semana tras semana, ganándose el respeto del público y de la crítica.</p>
+                                <img src="img/imglineadeltiempo2.jpg" alt="Måneskin en X Factor" class="band-image">
+                                <p class="image-caption">Måneskin durante su participación en X Factor Italia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-img">
+                        <i class="fas fa-record-vinyl"></i>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6"></div>
+                        <div class="col-md-6">
+                            <div class="timeline-content">
+                                <h3 class="timeline-date">2018</h3>
+                                <h4>Álbum de debut: Il ballo della vita</h4>
+                                <p>Lanzaron su primer álbum de estudio, "Il ballo della vita", que debutó en el número uno en Italia. El álbum incluía éxitos como "Morirò da re", "Torna a casa" y "L'altra dimensione". Comenzaron su primera gira nacional vendiendo entradas en múltiples fechas.</p>
+                                <p>El álbum representó un éxito comercial masivo en Italia, permaneciendo en las listas de éxitos durante meses y consolidándolos como la banda emergente más importante del país.</p>
+                                <img src="img/imglineadeltiempo3.jpg" alt="Il ballo della vita" class="band-image">
+                                <p class="image-caption">Portada del álbum "Il ballo della vita"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 4 -->
+                <div class="timeline-item">
+                    <div class="timeline-img">
+                        <i class="fas fa-globe-europe"></i>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="timeline-content">
+                                <h3 class="timeline-date">2021</h3>
+                                <h4>Eurovisión y fama mundial</h4>
+                                <p>Måneskin ganó el Festival de Eurovisión 2021 con la canción "Zitti e buoni", llevando la victoria a Italia después de 31 años. Su actuación carismática y el potente rock los catapultó a la fama internacional, con su música llegando a las listas de múltiples países.</p>
+                                <p>La victoria en Eurovisión fue un punto de inflexión en su carrera, permitiéndoles alcanzar audiencias globales y demostrar que el rock todavía podía triunfar en un escenario masivo.</p>
+                                <img src="img/imglineadeltiempo4.jpeg" alt="Måneskin en Eurovisión" class="band-image">
+                                <p class="image-caption">Momento de la victoria en Eurovisión 2021</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 5 -->
+                <div class="timeline-item">
+                    <div class="timeline-img">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6"></div>
+                        <div class="col-md-6">
+                            <div class="timeline-content">
+                                <h3 class="timeline-date">2021-2023</h3>
+                                <h4>Reconocimiento internacional</h4>
+                                <p>Después de Eurovisión, Måneskin alcanzó éxito global con versiones de "Beggin'" e "I Wanna Be Your Slave", colaborando con artistas como Iggy Pop. Su segundo álbum en inglés, "Rush!", los consolidó como fenómeno global, realizando giras mundiales y apareciendo en importantes festivales.</p>
+                                <p>Durante este período, la banda actuó en programas de televisión internacionales, recibió numerosos premios y se estableció como una de las bandas de rock más relevantes de la nueva generación.</p>
+                                <img src="img/imglineadeltiempo5.jpg" alt="Måneskin en concierto" class="band-image">
+                                <p class="image-caption">Rush! de Måneskin</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="timeline-item">
+                    <div class="timeline-img">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="timeline-content">
+                                <h3 class="timeline-date">2023-Presente</h3>
+                                <h4>Consolidación global</h4>
+                                <p>Måneskin continuó su ascenso global con giras mundiales, colaboraciones con artistas internacionales y presentaciones en importantes premios musicales. Su estilo único que mezcla rock, glam y elementos de música italiana contemporánea los ha convertido en un fenómeno cultural.</p>
+                                <p>La banda ha sido aclamada por revivir el espíritu del rock and roll para una nueva generación, combinando talento musical, moda audaz y una actitud desafiante que recuerda a las grandes bandas de rock de los años 70 y 80.</p>
+                                <img src="img/imglineadeltiempo6.jpeg" alt="Måneskin actual" class="band-image">
+                                <p class="image-caption">Måneskin en la actualidad, convertidos en iconos globales del rock</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Detallado -->
+    <footer id="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h4 class="footer-title">Sobre Måneskin</h4>
+                    <p>Måneskin es una banda italiana de rock formada en 2016 en Roma. Conocidos por su estilo andrógino y su actitud transgresora, han llevado el rock italiano a audiencias globales.</p>
+                    <div class="social-icons mt-4">
+                      <a href="https://open.spotify.com/artist/0lAWpj5szCSwM4rUMHYmrr" target="_blank"><i class="fab fa-spotify"></i></a>
+                      <a href="https://www.instagram.com/maneskinofficial/" target="_blank"><i class="fab fa-instagram"></i></a>
+                      <a href="https://www.youtube.com/channel/UCgQna2EqpzqzfBjlSmzT72w" target="_blank"><i class="fab fa-youtube"></i></a>
+                      <a href="https://www.tiktok.com/@therealmaneskin" target="_blank"><i class="fab fa-tiktok"></i></a>
+                      <a href="https://twitter.com/thisismaneskin" target="_blank"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h4 class="footer-title">Enlaces Rápidos</h4>
+                    <div class="footer-links">
+                        <a href="index.html">Inicio</a>
+                        <a href="integrantes.html">Integrantes&nbsp;</a>
+                      <a href="discografia.html" target="_blank">Álbum&nbsp;</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-title">Álbumes Destacados</h4>
+                    <div class="footer-links">
+                      <a href="https://open.spotify.com/album/44a7Wk3Jh2JGVhjcFYWozj" target="_blank">Il ballo della vita (2018)</a>
+                      <a href="https://open.spotify.com/intl-es/album/7KF1Ain9mYYlg5M46g0i4A" target="_blank">Teatro d'ira: Vol. I (2021)</a>
+                      <a href="https://open.spotify.com/intl-es/album/2KUaR4K36tSliwAoUA1gcs" target="_blank">Rush! (2023)</a>
+                      <a href="https://open.spotify.com/intl-es/album/2qJw6w5XwQO0PQlSWPu7Tw" target="_blank">Chosen (EP, 2017)</a>
+                    </div>
+                </div>
+                
+              <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-title">Contacto</h4>
+                    <p><i class="fas fa-map-marker-alt mr-2"></i> Roma, Italia</p>
+                    <p><i class="fas fa-envelope mr-2"></i> info@maneskin.com</p>
+                <p><i class="fas fa-clock mr-2"></i> Atención: Lun-Vie 9:00-18:00</p>
+</div>
+            </div>
+            
+            <div class="footer-bottom text-center">
+              <div class="row">
+                <div class="col-md-6 text-md-left mb-3 mb-md-0">
+                        <p>&copy; 2023 Måneskin. Todos los derechos reservados.</p>
+                    </div>
+</div>
+            </div>
+        </div>
+</footer>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"></script>
+    
+<script>
+        // Smooth scrolling para enlaces de navegación
+        document.addEventListener('DOMContentLoaded', function() {
+            $('a[href*="#"]').on('click', function(e) {
+                // Solo aplicar smooth scrolling a enlaces internos (no a los que abren en nueva pestaña)
+                if (!this.getAttribute('target') || this.getAttribute('target') !== '_blank') {
+                    e.preventDefault();
+                    
+                    $('html, body').animate(
+                        {
+                            scrollTop: $($(this).attr('href')).offset().top - 70,
+                        },
+                        500,
+                        'linear'
+                    );
+                }
+            });
+            
+            // Efecto de escritura para el título
+            const title = document.querySelector('.hero-title');
+            const originalText = title.textContent;
+            title.textContent = '';
+            
+            let i = 0;
+            const typeWriter = () => {
+                if (i < originalText.length) {
+                    title.textContent += originalText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 100);
+                }
+            };
+            
+            typeWriter();
+        });
+    </script>
+</body>
+</html>

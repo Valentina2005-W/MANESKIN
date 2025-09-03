@@ -1,0 +1,9 @@
+@charset "utf-8";
+.bg-fotofondo {
+    background-image: url(../img/Fotofondo1.jpg);
+    background-size: cover;
+}
+.bg-fotofondo2 {
+    background-image: url(../img/Fotofondo4.jpg);
+    background-size: cover;
+}
